@@ -41,12 +41,12 @@
 \end{center}
 \vspace{3pt}
 \begin{abstract}
-Can a nonzero solution of the Helmholtz equation on the whole plane vanish on \(x^4+y^4=1\)? We answer this question of Agranovsky and Quinto in the negative. For every even \(n\ge4\) and \(a,b>0\), the oval \(ax^n+by^n=1\) meets the nodal set of any nonzero global solution at positive frequency in only finitely many points. No growth condition is required. In the quartic case, analytic continuation carries the zero boundary data to the same oval multiplied by \(i\). Pulling back reverses the sign of the spectral parameter. A suitable root of unity gives a spectral parameter with negative real part in every higher even degree. We also obtain a finite sampling result for plane waves. The {\hypersetup{urlcolor=black}\gb{1219-L1230}{main theorem}} and the sampling result are formalized in Lean~4.
+Can a nonzero solution of the Helmholtz equation on the whole plane vanish along \(x^4+y^4=1\)? We settle the superellipse case of a question of Agranovsky and Quinto. For every even \(n\ge4\) and \(a,b>0\), a nonzero global solution at positive frequency has only finitely many zeros on \(ax^n+by^n=1\), with no growth assumption. The key observation is that multiplying both coordinates by \(i\) preserves the complex quartic but reverses the sign of the spectral parameter. In higher even degrees a root of unity moves the parameter into the left half-plane. We also give a finite sampling consequence for plane waves. The {\hypersetup{urlcolor=black}\gb{1219-L1230}{main theorem}} and the sampling result are formalized in Lean~4.
 \end{abstract}
 \tableofcontents
 
 \section{The question of Agranovsky and Quinto}\label{intro}
-An ellipse can lie in the nodal set of a nonzero Helmholtz solution defined on the whole plane. In 1996 Agranovsky and Quinto\first{1} asked what happens when the squares in the equation of the ellipse are replaced by higher even powers. They singled out the quartic in the \href{\aq\#page=20}{question following Proposition~11.1}.
+An ellipse can lie in the nodal set of a nonzero Helmholtz solution defined on the whole plane. In their 1996 study of spherical means, Agranovsky and Quinto\first{1} asked what happens when one replaces the squares in the equation of the ellipse by higher even powers. They singled out the quartic in the \href{\aq\#page=20}{question following Proposition~11.1}.
 
 For \(a,b>0\) and \(n\) a positive even integer, write
 \[
@@ -63,18 +63,20 @@ and vanishes at infinitely many points of \(\Gamma\), then \(u\equiv0\).
 
 \newpage
 \noindent
-In particular, no nonzero Dirichlet eigenfunction on \(\Omega\) extends to a smooth solution of the same equation on the whole plane. Indeed, the boundary contains the points
+Thus no Dirichlet eigenfunction of \(\Omega\) extends to a solution of the same equation on the whole plane. Such an extension would vanish, for instance, at all points
 \[
  \bigl(a^{-1/n}t,\ b^{-1/n}(1-t^n)^{1/n}\bigr),\qquad 0<t<1,
 \]
-and their first coordinates are distinct. Conversely, a nonzero global solution vanishing on \(\Gamma\) would restrict to a nonzero eigenfunction by analyticity. Since \(\Gamma\) is a connected compact real analytic curve, an infinite set of zeros already forces the whole trace to vanish. The issue is whether such a trace is possible at even one frequency.
+whose first coordinates are distinct. Conversely, a nonzero global solution vanishing on \(\Gamma\) would restrict to a nonzero eigenfunction by analyticity. Since \(\Gamma\) is a compact connected real analytic curve, infinitely many zeros already force the entire trace to vanish. The question is whether this can happen at even one frequency.
 
-\Hd{Background.}The question arose in the study of spherical means without a support restriction. At a zero of a global Helmholtz solution, all spherical means centered there vanish, as Agranovsky and Quinto explain in Proposition~11.1, crediting Zalcman.\refn{1} Our theorem excludes this particular source of noninjectivity on these ovals. It does not classify sets of injectivity for spherical means. Proposition~11.2 of the same paper, attributed there to unpublished notes of Agranovsky and Shapiro, considers solutions whose distributional Fourier transform is a measure. We use neither that proposition nor a Fourier representation.
+\Hd{Spherical means.}At a zero of a global Helmholtz solution, the mean over every circle centered there vanishes. Agranovsky and Quinto credit this observation to Zalcman.\refn{1} Theorem~\ref{main} rules out this source of noninjectivity for centers on \(\Gamma\). The general injectivity problem is a separate question. Proposition~11.2 of the same paper, attributed there to unpublished notes of Agranovsky and Shapiro, concerns solutions whose distributional Fourier transform is a measure. Our proof uses no Fourier representation.
 
-Khavinson, Polterovich, Saucedo and Tikhonov\first{2} study the extension of eigenfunctions. Their \href{\kp\#page=1}{Conjecture~1.1} asks whether extendibility of \emph{all} Dirichlet eigenfunctions characterizes ellipses among bounded simply connected plane domains with real analytic boundary. Here we can rule out even \emph{one} such eigenfunction on each of the specified nonquadratic ovals. Their \href{\kp\#page=5}{Theorem~1.12} approximates a bounded simply connected analytic plane domain, in a fixed strip norm on boundary parametrizations, by domains on which no Dirichlet eigenfunction extends globally. Such a perturbation need not preserve the given oval. Their \href{\kp\#page=19}{Lemma~6.3} uses a crossing of two branches of the complexified boundary with a restriction on the slopes. Here \(P=1\) is smooth even over \(\C\), since both partial derivatives of \(P\) vanish simultaneously only at the origin. Instead we use the symmetry of this complex curve under multiplication by roots of unity.
+\Hd{Extension of eigenfunctions.}Khavinson, Polterovich, Saucedo and Tikhonov\first{2} ask in \href{\kp\#page=1}{Conjecture~1.1} whether global extendibility of \emph{all} Dirichlet eigenfunctions characterizes ellipses among bounded simply connected plane domains with real analytic boundary. For each of the domains considered here we can exclude even \emph{one} such eigenfunction.
+
+By their \href{\kp\#page=5}{Theorem~1.12}, one can approximate such a domain arbitrarily closely in an analytic boundary norm by domains on which no Dirichlet eigenfunction extends globally. This leaves the original domain undecided. The obstruction in their \href{\kp\#page=19}{Lemma~6.3} uses two branches of the complexified boundary meeting with different slope moduli. Here the complex curve \(P=1\) is smooth, since both partial derivatives vanish simultaneously only at the origin. Its symmetry supplies a different obstruction.
 
 \section{Changing the spectral parameter}\label{sign}
-The two steps below separate a property of the equation from a symmetry of the curve. We prove them in Sections~\ref{extension} and~\ref{charts}, respectively.
+For the quartic, the substitution \((x,y)\mapsto(ix,iy)\) preserves \(P=1\). To exploit this symmetry we must continue both the equation and the zero boundary values. We prove the two lemmas below in Sections~\ref{extension} and~\ref{charts}, respectively.
 
 \begin{lemma}[Entire extension]\label{ext}
 Every smooth real solution of \eqref{eq} with \(k>0\) extends to an entire function \(F\) on \(\C^2\) satisfying \(F_{11}+F_{22}=-kF\), where the subscripts denote complex partial derivatives.
@@ -109,12 +111,13 @@ This open set contains a product of real intervals. Applying the one-variable id
 For \(n=2\) both available multipliers have square \(1\). The spectral parameter stays fixed, and the maximum argument gives no contradiction.
 
 \section{Continuing the boundary data}\label{charts}
+For general continuation from real points of an irreducible complex variety, see Rigat and Wielonsky.\first{3} Here two charts suffice to reach every required phase.
 \begin{proof}[Proof of Lemma~\ref{rot}]
 Replace \(F(z,w)\) by \(G(z,w)=F(a^{-1/n}z,b^{-1/n}w)\). This normalizes the curve to \(x^n+y^n=1\). We use this scaling only for continuation, since it need not preserve the Laplacian. On the open unit disk define
 \[
  q(t)=\exp\bigl(n^{-1}\log(1-t^n)\bigr).
 \]
-The logarithm on the right half-plane makes \(q\) holomorphic and positive on \((-1,1)\). We have \(q(\mu t)=q(t)\) if \(\mu^n=1\), and \(q(q(t))=t\) for real \(0<t<1\).
+Since \(\re(1-t^n)>0\), the branch of the logarithm real on the positive axis makes \(q\) holomorphic, with \(q(t)>0\) for \(-1<t<1\). We have \(q(\mu t)=q(t)\) if \(\mu^n=1\), and \(q(q(t))=t\) for real \(0<t<1\).
 
 At every real point of the normalized oval at least one coordinate has modulus at most \(2^{-1/n}<1\). After interchanging axes if necessary, infinitely many distinct zeros therefore have the form \((t,\epsilon q(t))\), with a fixed sign \(\epsilon\) and \(|t|\le2^{-1/n}\). The parameters accumulate inside the disk. Hence
 \[
@@ -127,7 +130,7 @@ In particular, for \(|y|<1\) and \(\nu^n=1\) we may put \(z=\nu y\). Since \(q(y
 
 \newpage
 \section{A direct proof of entire extension}\label{extension}
-Khavinson et al.\refn{2} prove Lemma~\ref{ext} in their Lemma~6.1 by applying Aronszajn's extension theorem\first{3} to the harmonic lift \(e^{\sqrt{k}t}u(x,y)\) on \(\R^3\). We give the direct estimates used in the formal proof. They allow the size of \(u\) on large balls to grow arbitrarily fast.
+Khavinson et al.\refn{2} prove Lemma~\ref{ext} in their Lemma~6.1 by applying Aronszajn's extension theorem\first{4} to the harmonic lift \(e^{\sqrt{k}t}u(x,y)\) on \(\R^3\). We give the direct estimates used in the formal proof. They allow the size of \(u\) on large balls to grow arbitrarily fast.
 
 \begin{lemma}\label{grad}
 Suppose \(u\in C^\infty(\R^2,\R)\) satisfies \eqref{eq} with \(k>0\), \(r>0\), \(kr^2\le1\), and \(|u|\le M\) on the closed ball with center \(c\) and radius \(r\). For \(|v|\le1\),
@@ -189,7 +192,9 @@ The point evaluations on \(S\) therefore have trivial common kernel on \(\R^{2m}
 The points depend on the wave vectors and on \(S\). The argument gives no bound on the condition number of the matrix.
 
 
-\Hd{Comparison with ellipses.}The distinction between ellipses and higher even powers concerns the full solution space. For the same finite family of waves, sampling also works on an ellipse. To see this, scale the ellipse to a circle. The \(2m\) frequencies obtained from \(\pm\xi_j\) by the transpose of the inverse scaling remain distinct. A finite exponential sum vanishing at infinitely many points of the circle vanishes on the entire circle by analyticity. Applying Theorem~2.1 of Kolountzakis and Spyridakis\first{4} with constant coefficients gives independence, and the same basis selection applies. At a Dirichlet eigenfrequency of the ellipse, however, a nonzero global Helmholtz solution can vanish on the entire ellipse.\refn{2}
+\Hd{Comparison with ellipses.}For a finite family of plane waves, sampling also works on an ellipse. Scale the ellipse to a circle. The \(2m\) frequencies obtained from \(\pm\xi_j\) by the transpose of the inverse scaling remain distinct. If the resulting trigonometric polynomial vanishes at infinitely many points of the circle, it vanishes on the circle by analyticity. By Theorem~5 of Kolountzakis and Papadimitrakis\first{5} it then vanishes on the plane. Undoing the scaling, we can recover the coefficients and select a basis exactly as above. For an extension to polynomial coefficients see Kolountzakis and Spyridakis.\first{6}
+
+The distinction lies in the full space of solutions. At a Dirichlet eigenfrequency of the ellipse, a nonzero global Helmholtz solution can vanish on the entire ellipse.\refn{2}
 
 \newpage
 \section{Formalization}\label{lean}
@@ -206,7 +211,7 @@ Dirichlet data & \csq{12-L29}{Infinitely many points}, \csq{40-L45}{vanishing}, 
 Lemma~\ref{ext} & \gb{79-L158}{Derivative bounds}, \gb{347-L373}{Taylor series}, \gb{261-L287}{complexification}, \gb{383-L395}{extension}, \gb{733-L755}{equation on rotated planes}, \href{\revURL/Paper/Extension.lean\#L40-L67}{equation on \(\C^2\)} \\
 Lemma~\ref{rot} & \gb{485-L535}{Change of chart}, \gb{574-L598}{infinite trace}, \gb{627-L664}{independent phases} \\
 Proof of Theorem~\ref{main} & \gb{821-L837}{Root of unity}, \gb{797-L813}{positivity in \eqref{max}}, \gb{868-L907}{maximum and compactness}, \gb{936-L949}{uniqueness}, \gb{959-L999}{conclusion} \\
-Lemma~\ref{grad} & \gb{1053-L1099}{Energy identity}, \gb{1134-L1162}{interior estimate}, \gb{1165-L1203}{gradient bound} \\
+Lemma~\ref{grad} & \gb{1053-L1099}{Second derivative at a maximum}, \gb{1123-L1132}{square completion}, \gb{1134-L1162}{interior estimate}, \gb{1165-L1203}{gradient bound} \\
 Corollary~\ref{interpolate} & \smp{67-L74}{Plane waves}, \smp{79-L117}{coefficient recovery}, \smp{121-L153}{basis selection}, \smp{181-L195}{interpolation}, \smp{206-L219}{application} \\ \hline
 \end{tabular}
 \end{center}
@@ -218,15 +223,18 @@ The \href{\rootURL/tree/\proofCommit}{companion repository} fixes Lean~4.36.0 an
 \Hd{Use of AI.}OpenAI Codex was used extensively in finding the argument, formalizing the proofs, searching the literature, and drafting and revising this manuscript.
 
 \begin{thebibliography}{9}
-\small
+\small\setlength{\itemsep}{2pt}
 \bibitem{r1}\hypertarget{ref1}{}M.~L. Agranovsky and E.~T. Quinto,
 \href{\aq\#page=20}{Injectivity of the spherical mean operator and related problems},
 in \emph{Complex Analysis, Harmonic Analysis and Applications} (Bordeaux, 1995), Pitman Res. Notes Math. Ser. \textbf{347}, Longman, Harlow, 1996, 12--36. See \S11, especially the question between Propositions~11.1 and~11.2.
 \bibitem{r2}\hypertarget{ref2}{}D. Khavinson, I. Polterovich, M. Saucedo and S. Tikhonov,
 \href{https://arxiv.org/abs/2612.30792v1}{Steklov eigenfunctions with entire extensions}, arXiv:2612.30792v1 (2026), Conjecture~1.1, Theorem~1.12 and Lemmas~6.1, 6.3.
-\bibitem{r3}\hypertarget{ref3}{}N. Aronszajn,
+\bibitem{r3}\hypertarget{ref3}{}S. Rigat and F. Wielonsky, \href{https://arxiv.org/pdf/2304.02318v1\#page=5}{Boundary value problems and Heisenberg uniqueness pairs}, arXiv:2304.02318v1 (2023), Proposition~2.2.
+\bibitem{r4}\hypertarget{ref4}{}N. Aronszajn,
 \href{https://www.numdam.org/item/SEDP_1975-1976____A26_0.pdf\#page=26}{General Cauchy formulas in \(\C^n\)}, S\'eminaire Goulaouic--Schwartz (1975--1976), Exp. XXV, 1--28, \S5.
-\bibitem{r4}\hypertarget{ref4}{}M.~N. Kolountzakis and E. Spyridakis,
-\href{https://arxiv.org/pdf/2404.03405v1\#page=6}{Curves in the Fourier zeros of polytopal regions and the Pompeiu problem}, arXiv:2404.03405v1 (2024), Theorem~2.1.
+\bibitem{r5}\hypertarget{ref5}{}M.~N. Kolountzakis and M. Papadimitrakis,
+\href{https://arxiv.org/pdf/1604.06454v2\#page=5}{Measurable Steinhaus sets do not exist for finite sets or the integers in the plane}, Bull. Lond. Math. Soc. \textbf{49} (2017), 798--805, Theorem~5.
+\bibitem{r6}\hypertarget{ref6}{}M.~N. Kolountzakis and E. Spyridakis,
+\href{https://arxiv.org/pdf/2404.03405v1\#page=6}{Curves in the Fourier zeros of polytopal regions and the Pompeiu problem}, \href{https://doi.org/10.1007/s10476-024-00054-5}{Anal. Math. \textbf{50} (2024), 1081--1098}, Theorem~2.1 in the preprint.
 \end{thebibliography}
 \end{document}
