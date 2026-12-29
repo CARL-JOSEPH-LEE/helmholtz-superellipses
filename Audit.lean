@@ -2,7 +2,7 @@ import Paper.Extension
 import Paper.Sampling
 import Paper.Consequences
 
-/-! Inspect every public theorem in the three source files. -/
+/-! Inspect every public theorem in the four source files. -/
 #print axioms SuperellipseGrad.contDiff_dir
 #print axioms SuperellipseGrad.dir_comm
 #print axioms SuperellipseGrad.helm.dir
