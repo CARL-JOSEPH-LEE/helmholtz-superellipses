@@ -1,0 +1,232 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,xcolor,hyperref}
+\definecolor{link}{RGB}{0,0,145}
+\hypersetup{hypertexnames=false,unicode=true,colorlinks=true,allcolors=link,
+ pdfauthor={Zhongshu Li},pdftitle={Helmholtz Nodal Sets on Superellipses},
+ pdfsubject={Nodal sets and the Dirichlet problem},pdfkeywords={Helmholtz equation, superellipse, analytic continuation, uniqueness, Lean},pdflang={en},
+ bookmarksopen=true,bookmarksnumbered=true}
+\setlength{\parindent}{16pt}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.075}
+\clubpenalty=9900\widowpenalty=9900\displaywidowpenalty=9800
+\raggedbottom
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Hd}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\refn}[1]{\unskip\nobreak\hspace{.06em}\textsuperscript{\normalfont\scriptsize\hyperlink{ref#1}{[#1]}}}
+\newcommand{\first}[1]{\hypertarget{cite#1}{}\refn{#1}}
+\newcommand{\rootURL}{https://github.com/CARL-JOSEPH-LEE/helmholtz-superellipses}
+\newcommand{\proofCommit}{078a406a1e8e811e42aadf3f80ef55d00e139c14}
+\newcommand{\revURL}{\rootURL/blob/\proofCommit}
+\newcommand{\gb}[2]{\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/9aa24090f25a942595c348ce2e89bc0fcfacd24a/lean/Conjectures/PaperProblems/HelmholtzSuperellipse.lean\#L#1}{#2}}
+\newcommand{\csq}[2]{\href{\revURL/Paper/Consequences.lean\#L#1}{#2}}
+\newcommand{\smp}[2]{\href{\revURL/Paper/Sampling.lean\#L#1}{#2}}
+\newcommand{\aq}{https://bpb-us-e1.wpmucdn.com/sites.tufts.edu/dist/e/6333/files/2021/01/proc.pdf}
+\newcommand{\kp}{https://arxiv.org/pdf/2612.30792v1}
+
+\begin{document}
+\pdfbookmark[0]{Helmholtz Nodal Sets on Superellipses}{title}
+\begin{center}
+\vspace*{9pt}
+{\fontsize{18}{22}\selectfont Helmholtz Nodal Sets on Superellipses\par}
+\vspace{10pt}
+{\large\hypersetup{urlcolor=black}\href{https://orcid.org/0009-0000-8241-0182}{Zhongshu Li}\par}
+\vspace{2pt}
+{\normalsize\hypersetup{urlcolor=black}\href{https://www.goldbach.tech/}{Our Goldbach Community}\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+Can a nonzero solution of the Helmholtz equation on the whole plane vanish on \(x^4+y^4=1\)? We answer this question of Agranovsky and Quinto in the negative. For every even \(n\ge4\) and \(a,b>0\), the oval \(ax^n+by^n=1\) meets the nodal set of any nonzero global solution at positive frequency in only finitely many points. No growth condition is required. In the quartic case, analytic continuation carries the zero boundary data to the same oval multiplied by \(i\). Pulling back reverses the sign of the spectral parameter. A suitable root of unity gives a spectral parameter with negative real part in every higher even degree. We also obtain a finite sampling result for plane waves. The {\hypersetup{urlcolor=black}\gb{1219-L1230}{main theorem}} and the sampling result are formalized in Lean~4.
+\end{abstract}
+\tableofcontents
+
+\section{The question of Agranovsky and Quinto}\label{intro}
+An ellipse can lie in the nodal set of a nonzero Helmholtz solution defined on the whole plane. In 1996 Agranovsky and Quinto\first{1} asked what happens when the squares in the equation of the ellipse are replaced by higher even powers. They singled out the quartic in the \href{\aq\#page=20}{question following Proposition~11.1}.
+
+For \(a,b>0\) and \(n\) a positive even integer, write
+\[
+ P(x,y)=ax^n+by^n,\qquad \Gamma=\{P=1\},\qquad \Omega=\{P<1\}
+\]
+in the real plane. We write \(k=\lambda^2\) for the square of the frequency.
+\begin{theorem}\label{main}
+Let \(n\ge4\) be even and \(k>0\). If \(u\in C^\infty(\R^2,\R)\) satisfies
+\begin{equation}\label{eq}
+ \Delta u+ku=0\qquad\text{on }\R^2
+\end{equation}
+and vanishes at infinitely many points of \(\Gamma\), then \(u\equiv0\).
+\end{theorem}
+
+\newpage
+\noindent
+In particular, no nonzero Dirichlet eigenfunction on \(\Omega\) extends to a smooth solution of the same equation on the whole plane. Indeed, the boundary contains the points
+\[
+ \bigl(a^{-1/n}t,\ b^{-1/n}(1-t^n)^{1/n}\bigr),\qquad 0<t<1,
+\]
+and their first coordinates are distinct. Conversely, a nonzero global solution vanishing on \(\Gamma\) would restrict to a nonzero eigenfunction by analyticity. Since \(\Gamma\) is a connected compact real analytic curve, an infinite set of zeros already forces the whole trace to vanish. The issue is whether such a trace is possible at even one frequency.
+
+\Hd{Background.}The question arose in the study of spherical means without a support restriction. At a zero of a global Helmholtz solution, all spherical means centered there vanish, as Agranovsky and Quinto explain in Proposition~11.1, crediting Zalcman.\refn{1} Our theorem excludes this particular source of noninjectivity on these ovals. It does not classify sets of injectivity for spherical means. Proposition~11.2 of the same paper, attributed there to unpublished notes of Agranovsky and Shapiro, considers solutions whose distributional Fourier transform is a measure. We use neither that proposition nor a Fourier representation.
+
+Khavinson, Polterovich, Saucedo and Tikhonov\first{2} study the extension of eigenfunctions. Their \href{\kp\#page=1}{Conjecture~1.1} asks whether extendibility of \emph{all} Dirichlet eigenfunctions characterizes ellipses among bounded simply connected plane domains with real analytic boundary. Here we can rule out even \emph{one} such eigenfunction on each of the specified nonquadratic ovals. Their \href{\kp\#page=5}{Theorem~1.12} approximates a bounded simply connected analytic plane domain, in a fixed strip norm on boundary parametrizations, by domains on which no Dirichlet eigenfunction extends globally. Such a perturbation need not preserve the given oval. Their \href{\kp\#page=19}{Lemma~6.3} uses a crossing of two branches of the complexified boundary with a restriction on the slopes. Here \(P=1\) is smooth even over \(\C\), since both partial derivatives of \(P\) vanish simultaneously only at the origin. Instead we use the symmetry of this complex curve under multiplication by roots of unity.
+
+\section{Changing the spectral parameter}\label{sign}
+The two steps below separate a property of the equation from a symmetry of the curve. We prove them in Sections~\ref{extension} and~\ref{charts}, respectively.
+
+\begin{lemma}[Entire extension]\label{ext}
+Every smooth real solution of \eqref{eq} with \(k>0\) extends to an entire function \(F\) on \(\C^2\) satisfying \(F_{11}+F_{22}=-kF\), where the subscripts denote complex partial derivatives.
+\end{lemma}
+
+\begin{lemma}[Continuation on the oval]\label{rot}
+Let \(n\ge2\) be even. If an entire function \(F\) on \(\C^2\) vanishes at infinitely many points of \(\Gamma\), then
+\[
+ F(\mu x,\nu y)=0
+ \quad\text{for every }(x,y)\in\Gamma\text{ and every }\mu^n=\nu^n=1.
+\]
+\end{lemma}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose \(\omega^n=1\) with \(\re(\omega^2)<0\). Indeed, for \(\zeta=e^{2\pi i/n}\) we have \(\zeta^2\ne1\), so \(\sum_{j=0}^{n-1}\zeta^{2j}=0\). The term \(j=0\) has positive real part, hence some term has negative real part. For \(n=4\) we can take \(\omega=i\).
+
+Apply Lemmas~\ref{ext} and~\ref{rot} and set \(V(x,y)=F(\omega x,\omega y)\) on the real plane. The chain rule and the continued boundary condition give
+\[
+ \Delta V=-k\omega^2V\quad\text{in }\Omega,\qquad V|_{\Gamma}=0.
+\]
+Although \(V\) can be complex valued, the real function \(|V|^2\) satisfies
+\begin{equation}\label{max}
+ \Delta |V|^2=2\bigl(|V_x|^2+|V_y|^2\bigr)
+                  -2k\re(\omega^2)|V|^2.
+\end{equation}
+The right side is strictly positive wherever \(V\ne0\). A positive maximum on the compact set \(\{P\le1\}\) would occur in the interior, where both second coordinate derivatives of \(|V|^2\) would be nonpositive. Thus \(V=0\) on \(\Omega\).
+
+This open set contains a product of real intervals. Applying the one-variable identity theorem in each variable in turn gives \(F(\omega z,\omega w)=0\) on \(\C^2\). Multiplication by \(\omega\) is invertible, so \(F=0\).
+\end{proof}
+
+For \(n=2\) both available multipliers have square \(1\). The spectral parameter stays fixed, and the maximum argument gives no contradiction.
+
+\section{Continuing the boundary data}\label{charts}
+\begin{proof}[Proof of Lemma~\ref{rot}]
+Replace \(F(z,w)\) by \(G(z,w)=F(a^{-1/n}z,b^{-1/n}w)\). This normalizes the curve to \(x^n+y^n=1\). We use this scaling only for continuation, since it need not preserve the Laplacian. On the open unit disk define
+\[
+ q(t)=\exp\bigl(n^{-1}\log(1-t^n)\bigr).
+\]
+The logarithm on the right half-plane makes \(q\) holomorphic and positive on \((-1,1)\). We have \(q(\mu t)=q(t)\) if \(\mu^n=1\), and \(q(q(t))=t\) for real \(0<t<1\).
+
+At every real point of the normalized oval at least one coordinate has modulus at most \(2^{-1/n}<1\). After interchanging axes if necessary, infinitely many distinct zeros therefore have the form \((t,\epsilon q(t))\), with a fixed sign \(\epsilon\) and \(|t|\le2^{-1/n}\). The parameters accumulate inside the disk. Hence
+\[
+ G(t,\epsilon q(t))=0\qquad (|t|<1).
+\]
+For any \(\mu^n=1\), substitute \(\mu q(s)\) for \(t\), with \(0<s<1\). This gives \(G(\mu q(s),\epsilon s)=0\). Since \(q(\epsilon s)=q(s)\), the holomorphic function \(z\mapsto G(\mu q(z),z)\) vanishes on the interval of points \(\epsilon s\). It vanishes on the disk.
+
+In particular, for \(|y|<1\) and \(\nu^n=1\) we may put \(z=\nu y\). Since \(q(y)=|x|\) on the real oval and \(-1\) is an \(n\)-th root of unity, we obtain \(G(\mu x,\nu y)=0\) for all the required phases. Continuity covers \(y=\pm1\). Undoing the change of coordinates proves the lemma.
+\end{proof}
+
+\newpage
+\section{A direct proof of entire extension}\label{extension}
+Khavinson et al.\refn{2} prove Lemma~\ref{ext} in their Lemma~6.1 by applying Aronszajn's extension theorem\first{3} to the harmonic lift \(e^{\sqrt{k}t}u(x,y)\) on \(\R^3\). We give the direct estimates used in the formal proof. They allow the size of \(u\) on large balls to grow arbitrarily fast.
+
+\begin{lemma}\label{grad}
+Suppose \(u\in C^\infty(\R^2,\R)\) satisfies \eqref{eq} with \(k>0\), \(r>0\), \(kr^2\le1\), and \(|u|\le M\) on the closed ball with center \(c\) and radius \(r\). For \(|v|\le1\),
+\[
+ |D_vu(c)|\le 20 M/r.
+\]
+\end{lemma}
+\begin{proof}
+Put \(g=D_vu\), \(B=r^2-|x-c|^2\), and \(E=(Bg)^2+40r^2u^2\). Since \(g\) also solves \eqref{eq}, completing a square in each coordinate gives
+\[
+ \Delta (Bg)^2=2|B\nabla g+2g\nabla B|^2
+  -\bigl(24|x-c|^2+8B+2kB^2\bigr)g^2.
+\]
+Indeed \(\Delta B=-4\) and \(|\nabla B|^2=4|x-c|^2\). At an interior maximum of \(E\), use \(\Delta E\le0\) and \(|\nabla u|^2\ge g^2\) to get
+\[
+ 80r^2g^2\le80kr^2u^2+\bigl(24|x-c|^2+8B+2kB^2\bigr)g^2.
+\]
+The parenthesis is at most \(24r^2\) because \(0\le kB\le1\). Thus \(r^2g^2\le 2u^2\) there, so \(E\le42r^2M^2\). At a boundary maximum \(B=0\) gives the same bound. Now \(r^4g(c)^2\le E(c)\le42r^2M^2\), which suffices.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{ext}]
+Fix \(R>0\), let \(C\) bound \(|u|\) on the ball of radius \(81R\) about zero, and put \(A=80R(k+1)\). For an integer \(m\ge1\), set \(r=80R/(m+A)\). Then \(mr\le80R\) and \(r\le1/(k+1)\), so \(kr^2\le1\). For \(|x|\le R\), start with the ball of radius \(mr\) about \(x\). At each step take a directional derivative in any unit direction and shrink the radius by \(r\). Lemma~\ref{grad} costs a factor \(20/r\) on the smaller ball, since every derivative still solves \eqref{eq}. In operator norm this gives
+\[
+ \|D^m u(x)\|\le C\left(\frac{m+A}{4R}\right)^m
+ \le Ce^A\,m!\,R^{-m},
+\]
+using \((m+A)^m/m!\le e^{m+A}\) and \(e<4\).
+
+For \(|x|<R\) the Taylor remainder along the segment from \(0\) to \(x\) after degree \(m\) is bounded by \(Ce^A(|x|/R)^{m+1}\). Thus the Taylor series gives \(u\) on the real plane. Extend each multilinear coefficient complex linearly in every slot. At \(\max(|z|,|w|)\le s\) the term of degree \(m\) is bounded by \(Ce^A(2s/R)^m\), by expansion in the two coordinate vectors. Choosing \(R>2s\) gives locally uniform convergence on \(\C^2\). The resulting entire function \(F\) satisfies \(F_{11}+F_{22}+kF=0\) on the real plane by real differentiation, hence everywhere by the identity theorem applied successively in the two variables.
+\end{proof}
+
+\newpage
+\section{Sampling plane waves}\label{sample}
+Once the wave vectors are fixed, the theorem allows us to choose as many measurements as there are real coefficients, even if all available points cluster near one point of the oval.
+
+\begin{corollary}\label{interpolate}
+Let \(\Gamma\) and \(k\) be as in Theorem~\ref{main}. Let \(\xi_1,\ldots,\xi_m\in\R^2\) be pairwise nonparallel with \(|\xi_j|^2=k\). From any infinite set \(S\subset\Gamma\) one can choose \(2m\) distinct points at which arbitrary real values are interpolated by a unique coefficient vector in
+\[
+ u(p)=\sum_{j=1}^m\bigl(A_j\cos(\xi_j\cdot p)+B_j\sin(\xi_j\cdot p)\bigr).
+\]
+\end{corollary}
+\begin{proof}
+If \(u\) vanishes on \(S\), then \(u=0\) by Theorem~\ref{main}, since each summand solves \eqref{eq}. To isolate mode \(i\), choose for each \(j\ne i\) a nonzero \(v_j\) perpendicular to \(\xi_j\) and apply
+\[
+ T_i=\prod_{j\ne i}D_{v_j}
+\]
+to \(u=0\), with the empty product interpreted as the identity. These derivatives commute, and \(D_{v_j}\) kills the \(j\)-th summand. On the \(i\)-th coefficient pair, differentiation in direction \(v\) acts by
+\[
+ (A,B)\longmapsto(\xi_i\cdot v)(B,-A),
+\]
+which is invertible for \(v=v_j\) by nonparallelism. Write \(A',B'\) for the transformed pair. Then
+\[
+ 0=(T_i u)(0)=A',\qquad 0=(D_{\xi_i}T_i u)(0)=kB'.
+\]
+Thus \(A_i=B_i=0\) for every \(i\).
+
+The point evaluations on \(S\) therefore have trivial common kernel on \(\R^{2m}\). They span the dual, so we can select \(2m\) of them as a basis. The corresponding evaluation matrix is invertible.
+\end{proof}
+The points depend on the wave vectors and on \(S\). The argument gives no bound on the condition number of the matrix.
+
+
+\Hd{Comparison with ellipses.}The distinction between ellipses and higher even powers concerns the full solution space. For the same finite family of waves, sampling also works on an ellipse. To see this, scale the ellipse to a circle. The \(2m\) frequencies obtained from \(\pm\xi_j\) by the transpose of the inverse scaling remain distinct. A finite exponential sum vanishing at infinitely many points of the circle vanishes on the entire circle by analyticity. Applying Theorem~2.1 of Kolountzakis and Spyridakis\first{4} with constant coefficients gives independence, and the same basis selection applies. At a Dirichlet eigenfrequency of the ellipse, however, a nonzero global Helmholtz solution can vanish on the entire ellipse.\refn{2}
+
+\newpage
+\section{Formalization}\label{lean}
+The \gb{1219-L1230}{original proof} uses \(\C\) as a real normed space for the physical plane, with \(1,i\) as the two coordinate directions. The extension has domain \(\C\times\C\), with independent complex coordinates. The following links point to the corresponding Lean declarations.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{.32\linewidth}p{.63\linewidth}@{}}
+\hline
+Result & Formal proof \\ \hline
+Theorem~\ref{main} & \gb{1211-L1215}{Rigidity} and \csq{32-L37}{finite intersection} \\
+Dirichlet data & \csq{12-L29}{Infinitely many points}, \csq{40-L45}{vanishing}, \csq{48-L52}{quartic case} \\
+Lemma~\ref{ext} & \gb{79-L158}{Derivative bounds}, \gb{347-L373}{Taylor series}, \gb{261-L287}{complexification}, \gb{383-L395}{extension}, \gb{733-L755}{equation on rotated planes}, \href{\revURL/Paper/Extension.lean\#L40-L67}{equation on \(\C^2\)} \\
+Lemma~\ref{rot} & \gb{485-L535}{Change of chart}, \gb{574-L598}{infinite trace}, \gb{627-L664}{independent phases} \\
+Proof of Theorem~\ref{main} & \gb{821-L837}{Root of unity}, \gb{797-L813}{positivity in \eqref{max}}, \gb{868-L907}{maximum and compactness}, \gb{936-L949}{uniqueness}, \gb{959-L999}{conclusion} \\
+Lemma~\ref{grad} & \gb{1053-L1099}{Energy identity}, \gb{1134-L1162}{interior estimate}, \gb{1165-L1203}{gradient bound} \\
+Corollary~\ref{interpolate} & \smp{67-L74}{Plane waves}, \smp{79-L117}{coefficient recovery}, \smp{121-L153}{basis selection}, \smp{181-L195}{interpolation}, \smp{206-L219}{application} \\ \hline
+\end{tabular}
+\end{center}
+
+The \href{\rootURL/tree/\proofCommit}{companion repository} fixes Lean~4.36.0 and Mathlib \href{https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{\texttt{fc4f59e}}. The \href{\revURL/Audit.lean\#L6-L50}{axiom audit} reports only propositional extensionality, classical choice and quotient soundness.
+
+\Hd{Acknowledgments.}I thank \href{https://www.goldbach.tech/}{Our Goldbach Community} for hosting and verifying the proof, and the developers and contributors of Lean and Mathlib for the infrastructure used in the formalization.
+
+\Hd{Use of AI.}OpenAI Codex was used extensively in finding the argument, formalizing the proofs, searching the literature, and drafting and revising this manuscript.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{r1}\hypertarget{ref1}{}M.~L. Agranovsky and E.~T. Quinto,
+\href{\aq\#page=20}{Injectivity of the spherical mean operator and related problems},
+in \emph{Complex Analysis, Harmonic Analysis and Applications} (Bordeaux, 1995), Pitman Res. Notes Math. Ser. \textbf{347}, Longman, Harlow, 1996, 12--36. See \S11, especially the question between Propositions~11.1 and~11.2.
+\bibitem{r2}\hypertarget{ref2}{}D. Khavinson, I. Polterovich, M. Saucedo and S. Tikhonov,
+\href{https://arxiv.org/abs/2612.30792v1}{Steklov eigenfunctions with entire extensions}, arXiv:2612.30792v1 (2026), Conjecture~1.1, Theorem~1.12 and Lemmas~6.1, 6.3.
+\bibitem{r3}\hypertarget{ref3}{}N. Aronszajn,
+\href{https://www.numdam.org/item/SEDP_1975-1976____A26_0.pdf\#page=26}{General Cauchy formulas in \(\C^n\)}, S\'eminaire Goulaouic--Schwartz (1975--1976), Exp. XXV, 1--28, \S5.
+\bibitem{r4}\hypertarget{ref4}{}M.~N. Kolountzakis and E. Spyridakis,
+\href{https://arxiv.org/pdf/2404.03405v1\#page=6}{Curves in the Fourier zeros of polytopal regions and the Pompeiu problem}, arXiv:2404.03405v1 (2024), Theorem~2.1.
+\end{thebibliography}
+\end{document}
