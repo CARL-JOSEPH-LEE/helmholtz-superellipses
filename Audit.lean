@@ -1,3 +1,4 @@
+import Paper.Extension
 import Paper.Sampling
 import Paper.Consequences
 
@@ -46,3 +47,4 @@ import Paper.Consequences
 #print axioms SuperellipseConsumer.select_samples
 #print axioms SuperellipseConsumer.interpolate
 #print axioms SuperellipseSamples.selection
+#print axioms SuperellipseExtension.entire_solution
