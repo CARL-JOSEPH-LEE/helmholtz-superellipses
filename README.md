@@ -2,7 +2,9 @@
 
 **只要波在这条曲线的无穷多个点上取零值，它在整个平面上就只能是零。** 这里的波指固定正频率的光滑亥姆霍兹场。把四次方换成六次方、八次方或更高偶次方，结论仍然成立。
 
-[英文论文](manuscript/main.pdf) · [论文源码](manuscript/main.tex) · [1996 年的原问题](https://bpb-us-e1.wpmucdn.com/sites.tufts.edu/dist/e/6333/files/2021/01/proc.pdf#page=20) · [Goldbach 最早收录的形式化证明](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/9aa24090f25a942595c348ce2e89bc0fcfacd24a/lean/Conjectures/PaperProblems/HelmholtzSuperellipse.lean#L1219-L1230)
+**Hexagon 英文预印本**　[Helmholtz Nodal Sets on Superellipses](https://hexagonmath.org/2612.11682v1) · [阅读 PDF](https://hexagonmath.org/pdf/2612.11682v1)
+
+[仓库版 PDF](manuscript/main.pdf) · [论文源码](manuscript/main.tex) · [1996 年的原问题](https://bpb-us-e1.wpmucdn.com/sites.tufts.edu/dist/e/6333/files/2021/01/proc.pdf#page=20) · [Goldbach 最早收录的形式化证明](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/9aa24090f25a942595c348ce2e89bc0fcfacd24a/lean/Conjectures/PaperProblems/HelmholtzSuperellipse.lean#L1219-L1230)
 
 ## 从椭圆到四次曲线
 
@@ -73,5 +75,7 @@ lake env lean Audit.lean
 ## 作者与来源
 
 Zhongshu Li · [Our Goldbach Community](https://www.goldbach.tech/) · [研究者标识](https://orcid.org/0009-0000-8241-0182)
+
+论文于 2026 年 12 月 30 日在 Hexagon 公开，预印本编号为 [2612.11682v1](https://hexagonmath.org/2612.11682v1)。
 
 感谢社区提供公开验证与存档，以及 Lean 和数学库的开发者。研究、证明形式化、文献检索和论文撰写广泛使用了 OpenAI Codex。引用时请参阅 [引用信息](CITATION.cff)、[来源说明](NOTICE) 和 [许可协议](LICENSE)。
