@@ -1,6 +1,11 @@
-import Paper.Extension
-import Paper.Sampling
-import Paper.Consequences
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Extension
+public import Paper.Sampling
+public import Paper.Consequences
+
+@[expose] public section
 
 /-! Inspect every public theorem in the four source files. -/
 #print axioms SuperellipseGrad.contDiff_dir

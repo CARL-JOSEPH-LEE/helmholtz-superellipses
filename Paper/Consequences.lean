@@ -1,4 +1,9 @@
-import Conjectures.PaperProblems.HelmholtzSuperellipse
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Conjectures.PaperProblems.HelmholtzSuperellipse
+
+@[expose] public section
 
 /-! Direct versions of the conclusions used in the paper. -/
 namespace Superellipse

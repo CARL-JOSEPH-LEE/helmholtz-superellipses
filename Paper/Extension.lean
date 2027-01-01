@@ -1,4 +1,9 @@
-import Conjectures.PaperProblems.HelmholtzSuperellipse
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Conjectures.PaperProblems.HelmholtzSuperellipse
+
+@[expose] public section
 
 /-! The restriction calculation below adapts lines 695–721 and 738–749 of
 HelmholtzSuperellipse.lean (see NOTICE). Here the equation is continued

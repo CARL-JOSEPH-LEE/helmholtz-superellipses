@@ -1,0 +1,89 @@
+version: v0.4
+project:
+  name: Helmholtz Nodal Sets on Superellipses
+  description: A nonzero smooth real solution of the Helmholtz equation on the whole plane at positive
+    frequency meets every superellipse a xⁿ + b yⁿ = 1, with positive coefficients and even n ≥ 4, in
+    only finitely many zeros. This includes the quartic singled out by Agranovsky and Quinto. No growth
+    bound at infinity is imposed.
+  authors:
+  - Zhongshu Li
+  license: Apache-2.0
+  responsible_maintainers:
+  - Zhongshu Li
+classification:
+  arxiv:
+  - math.AP
+  msc2020:
+  - 35J05
+  - 35B05
+sources:
+- title: Helmholtz Nodal Sets on Superellipses
+  authors:
+  - Zhongshu Li
+  id: https://hexagonmath.org/2612.11682v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  author_endorsement: participated
+  note: Versioned preprint presenting this result. Parts of the formal development preceded the preprint.
+- title: Agranovsky and Quinto, Injectivity sets for the Radon transform over circles and complete systems
+    of radial functions, §11
+  id: https://bpb-us-e1.wpmucdn.com/sites.tufts.edu/dist/e/6333/files/2021/01/proc.pdf#page=20
+  relationship: background
+  note: The quartic question after Proposition 11.1.
+- title: Khavinson, Polterovich, Saucedo and Tikhonov, Steklov eigenfunctions with entire extensions
+  id: https://arxiv.org/abs/2612.30792v1
+  relationship: background
+  note: Analytic continuation background. The comparison is unconditional.
+related_formalizations:
+- id: https://github.com/CARL-JOSEPH-LEE/helmholtz-superellipses/tree/e7e1699ba7cd11580157cecd79fb91e8cb459296
+  relationship: adapts
+  note: The paper repository at its pre-migration revision. This branch uses Lean modules and supplies
+    the independent comparison interface.
+- id: https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/9aa24090f25a942595c348ce2e89bc0fcfacd24a/lean/Conjectures/PaperProblems/HelmholtzSuperellipse.lean
+  relationship: builds-on
+  note: Earlier public Lean source from Our Goldbach. See NOTICE for origins, attributions and dependencies.
+status:
+  scope: The comparison is the real-valued whole-plane rigidity theorem. The plane is represented by ℂ
+    over ℝ, and the two derivatives are taken in the directions 1 and i. Complex-valued fields follow
+    on separating real and imaginary parts. No general classification of nodal sets or injectivity theorem
+    for arbitrary data is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI Codex
+    framework: Codex and Lean 4
+    tool_setup: AI-assisted research, Lean implementation, revision, statement transcription and compilation
+      checks using Mathlib.
+    prompting_notes: Develop and check the mathematical argument, then align each public statement with
+      the pinned source.
+  notes: The author directed the project. OpenAI Codex contributed substantially to mathematical research,
+    formal proofs, manuscript preparation and review. Exact model versions and costs across sessions were
+    not tracked here.
+fidelity:
+  divergences: The comparison is the real-valued whole-plane rigidity theorem. The plane is represented
+    by ℂ over ℝ, and the two derivatives are taken in the directions 1 and i. Complex-valued fields follow
+    on separating real and imaginary parts. No general classification of nodal sets or injectivity theorem
+    for arbitrary data is claimed.
+review:
+  status: self-assessed
+  notes: Checked against the linked Lean statements and the preprint with AI assistance. No independent
+    human certification of the full correspondence is claimed.
+alignment:
+  namespace: Registry
+  statements:
+  - source: Theorem 1.1
+    lean: Registry.superellipse_rigidity
+    module: Solution
+    status: proved
+    note: Infinitely many distinct zeros on an even superellipse force the entire planar field to vanish.
+      Here the positive parameter k is the squared frequency.
+acknowledgements: Our Goldbach Community, the Lean and Mathlib contributors, and the authors and contributors
+  credited in the paper and NOTICE.

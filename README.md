@@ -81,3 +81,14 @@ Zhongshu Li · [Our Goldbach Community](https://www.goldbach.tech/) · [研究�
 该预印本于 2026 年 12 月 30 日在 Hexagon 公开，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。仓库代码采用 [Apache 2.0](LICENSE) 许可。引用 Lean 证明时请注明所用的提交哈希。
 
 感谢社区提供公开验证与存档，以及 Lean 和数学库的开发者。研究、证明形式化、文献检索和论文撰写广泛使用了 OpenAI Codex。原始证明和配套代码的出处见[来源说明](NOTICE)。
+
+## Palomar 核验版本
+
+本分支将论文配套代码迁移到 Lean 模块系统。上文的历史链接、文件哈希及原样保留的说明均对应[迁移前的版本](https://github.com/CARL-JOSEPH-LEE/helmholtz-superellipses/tree/e7e1699ba7cd11580157cecd79fb91e8cb459296)。
+
+核验范围见[独立命题](Challenge.lean)、[证明入口](Solution.lean)和[来源与范围说明](formalization.yaml)。命题文件按核验规范留空。证明入口单独导入已证明的模块，不导入命题文件。
+
+```sh
+lake exe cache get
+lake build Challenge Solution
+```
